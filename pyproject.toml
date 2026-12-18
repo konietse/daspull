@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "daspull"
-version = "0.1.0"
+version = "0.2.0"
 description = "Simple, dependency-light downloader for Distributed Acoustic Sensing (DAS) data - no Globus required."
 readme = "README.md"
 license = { text = "MIT" }
@@ -29,6 +29,13 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=7.0", "ruff>=0.4"]
+readers = [
+    "numpy>=1.26",
+    "h5py>=3.10",
+    "segyio>=1.9",
+    "nptdms>=1.7",
+    "scipy>=1.11",
+]
 
 [project.scripts]
 daspull = "daspull.cli:main"

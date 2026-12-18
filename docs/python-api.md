@@ -52,3 +52,17 @@ ds.summary, ds.data_format, ds.provider, ds.metadata["provenance"]["doi"]
 selected = ds.list_files(date="2016-08-05", limit=10)
 ds.download("data/fairbanks", files=selected)
 ```
+
+## Reading downloaded blocks
+
+`daspull.readers` needs the `readers` extra (`pip install "daspull[readers]"`). `read_block` turns one downloaded block file into a `Sample`:
+one `(n_channels, n_samples)` array per fiber segment, the gauge length, channel spacing and sample interval, the recorded quantity and its unit, and channel coordinates where the dataset publishes them.
+
+```python
+from daspull.readers import read_block
+
+sample = read_block("path/to/FORESEE_UTC_20190404_195804.hdf5", "foresee")
+sample.segments[0].shape, sample.dt_s, sample.ds_m, sample.measurement, sample.unit
+```
+
+For a dataset recorded with several acquisition configurations, pass the same `sampling_rate=` / `channel_spacing=` / `gauge_length=` selector as for `list_files`.

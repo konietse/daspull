@@ -123,7 +123,7 @@ def test_an_explicit_interval_is_kept_as_given():
 
 
 def test_a_naive_datetime_is_read_as_utc():
-    naive = datetime(2016, 8, 5, 7, 31, 15, tzinfo=None)  # noqa: DTZ001
+    naive = datetime(2016, 8, 5, 7, 31, 15, tzinfo=None)
     start, _ = resolve_time_range(start=naive, end="2016-08-06 00:00:00")
 
     assert start == datetime(2016, 8, 5, 7, 31, 15, tzinfo=UTC)
