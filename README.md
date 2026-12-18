@@ -44,6 +44,12 @@ As a library, into an existing project or environment:
 uv add daspull             # or: pip install daspull
 ```
 
+To also read downloaded blocks into NumPy arrays (`daspull.readers`), add the `readers` extra:
+
+```bash
+uv add "daspull[readers]"  # or: pip install "daspull[readers]"
+```
+
 ## Usage
 
 ```bash
@@ -94,8 +100,8 @@ daspull.download("fairbanks", date="2016-08-12")
 
 `daspull.download`/`list_files`/`list_intervals`/`open_dataset` mirror the CLI options above,
 and Globus login is available as `daspull.login(provider="globus")`. Full walkthrough, including
-opening a dataset once and customising a provider client, is in
-[`docs/python-api.md`](docs/python-api.md).
+opening a dataset once, customising a provider client and reading downloaded blocks with
+`daspull.readers.read_block`, is in [`docs/python-api.md`](docs/python-api.md).
 
 
 ## Citation

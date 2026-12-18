@@ -49,9 +49,10 @@ domain:
   - ambient_noise_interferometry
   - microseismic_monitoring
 quality:
-  channel_coordinates: none
+  channel_coordinates: partial
   known_issues:
   - Recording had interruptions during the deployment. Daily file counts range from 123 to 2880 (a full day at 30 s/file), see the bucket's own DASH_file_count.txt manifest at the S3 bucket root.
+  - "The file itself carries real per-channel geometry as CF-compliant `x`/`y`/`z` datasets (UTM zone 11N easting/northing + elevation, one value per channel, with a `crs` variable giving the full WKT) -- not index * channel_spacing_m. The first 100 of 8721 channels are NaN in all three (verified directly against a sample block), presumably unsensed lead-in cable before the trenched section begins."
   - Genuine raw iDAS interrogator output (per the GDR submission's own format description), unlike the sibling H5-standardized/ tree, which is derived from SEG-Y via the GDR's "DAS Data Pipeline".
   - This raw-HDF5 tree only covers 2016-03-11 through 2016-03-26 (16 days). The deployment's first three days, 2016-03-08 to 03-10, exist in the SEG-Y and H5-standardized representations but were never uploaded here.
   - Filenames encode a bare local timestamp (yymmddHHMMSS) with no documented timezone. Treated as UTC (GPS-disciplined convention) but unverified against the underlying SEG-Y trace headers.

@@ -4,7 +4,7 @@ import daspull
 
 
 def test_version():
-    assert daspull.__version__ == "0.1.0"
+    assert daspull.__version__ == "0.2.0"
 
 
 def test_every_exported_name_resolves():
