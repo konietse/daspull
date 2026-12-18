@@ -5,8 +5,8 @@ type: software
 authors:
   - family-names: Konietzny
     given-names: Sebastian
-version: 0.1.0
-date-released: "2026-08-04"
+version: 0.2.0
+date-released: "2026-12-18"
 doi: 10.5281/zenodo.21789169
 url: "https://github.com/konietse/daspull"
 repository-code: "https://github.com/konietse/daspull"
